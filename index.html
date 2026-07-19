@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechBulk — Wholesale Electronics + Control Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="split-wrap">
+
+    <!-- ============ LEFT: SHOP ============ -->
+    <section class="pane shop-pane">
+      <header class="shop-header">
+        <div class="brand">
+          <span class="brand-mark">⚡</span>
+          <div>
+            <h1>TechBulk</h1>
+            <p>Wholesale electronics · bulk pricing on every SKU</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="shop-body">
+        <div class="product-grid" id="productGrid"><!-- rendered by app.js --></div>
+      </div>
+
+      <aside class="cart-dock">
+        <h2>Your Order</h2>
+        <div id="cartPanel"><!-- rendered by app.js --></div>
+      </aside>
+    </section>
+
+    <!-- ============ DIVIDER (signature live-signal element) ============ -->
+    <div class="pulse-divider" id="pulseDivider" aria-hidden="true"></div>
+
+    <!-- ============ RIGHT: DASHBOARD ============ -->
+    <section class="pane dash-pane">
+      <header class="dash-header">
+        <div class="dash-brand">
+          <span class="dash-dot"></span>
+          <h1>Control Room</h1>
+        </div>
+        <button id="resetBtn" class="btn btn-ghost">Reset Day</button>
+      </header>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <span class="kpi-label">Revenue Today</span>
+          <span class="kpi-value" id="kpiRevenue">₹0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Units Sold</span>
+          <span class="kpi-value" id="kpiSold">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Units in Stock</span>
+          <span class="kpi-value" id="kpiStock">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Alerts</span>
+          <span class="kpi-value" id="kpiAlerts">0</span>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <div class="dash-section">
+          <h2>Live Inventory & Pricing Control</h2>
+          <p class="dash-subtitle">Edit price, stock or today's target — the shop on the left updates instantly.</p>
+          <div class="table-wrap">
+            <table class="control-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price (₹)</th>
+                  <th>Stock</th>
+                  <th>Today's Target</th>
+                  <th>Sold</th>
+                  <th>Progress</th>
+                  <th>Live</th>
+                </tr>
+              </thead>
+              <tbody id="controlTableBody"><!-- rendered by app.js --></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <h2>Recent Transactions</h2>
+          <div id="txList"><!-- rendered by app.js --></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
